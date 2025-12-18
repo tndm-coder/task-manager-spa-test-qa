@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import './TaskForm.css'
 
 function TaskForm({ addTask }) {
   const [title, setTitle] = useState('')
@@ -9,7 +10,7 @@ function TaskForm({ addTask }) {
     if (!title) return
 
     addTask({
-      id: Date.now(), // временный уникальный id
+      id: Date.now(),
       title,
       description,
       status: 'pending'
@@ -20,20 +21,21 @@ function TaskForm({ addTask }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="task-form" onSubmit={handleSubmit}>
       <input
+        className="task-input"
         type="text"
         placeholder="Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
-      <input
-        type="text"
+      <textarea
+        className="task-textarea"
         placeholder="Description"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
-      <button type="submit">Add Task</button>
+      <button className="task-button" type="submit">Add Task</button>
     </form>
   )
 }

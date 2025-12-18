@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import TaskList from './components/TaskList'
 import TaskForm from './components/TaskForm'
+import '../main.css';
 
 function App() {
   const [tasks, setTasks] = useState([])
@@ -69,20 +70,49 @@ function App() {
   })
 
   return (
-    <div>
+    <div className="app-container">
       <h1>Task Manager</h1>
+
       <TaskForm addTask={addTask} />
-      <div style={{ marginBottom: '16px' }}>
-        <button onClick={() => setFilter('all')}>All</button>
-        <button onClick={() => setFilter('pending')}>Pending</button>
-        <button onClick={() => setFilter('in_progress')}>In Progress</button>
-        <button onClick={() => setFilter('done')}>Done</button>
+
+      <div className="filter-container">
+        <label>Filter by status</label>
+        <div className="filter-buttons">
+          <button
+            onClick={() => setFilter('all')}
+            className={filter === 'all' ? 'active' : ''}
+          >
+            All
+          </button>
+          <button
+            onClick={() => setFilter('pending')}
+            className={filter === 'pending' ? 'active' : ''}
+          >
+            Pending
+          </button>
+          <button
+            onClick={() => setFilter('in_progress')}
+            className={filter === 'in_progress' ? 'active' : ''}
+          >
+            In Progress
+          </button>
+          <button
+            onClick={() => setFilter('done')}
+            className={filter === 'done' ? 'active' : ''}
+          >
+            Done
+          </button>
+        </div>
       </div>
-      <TaskList tasks={filteredTasks} updateTask={updateTask} deleteTask={deleteTask} />
+
+      <TaskList
+        tasks={filteredTasks}
+        updateTask={updateTask}
+        deleteTask={deleteTask}
+      />
     </div>
   )
 }
 
 export default App
-
 
